@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aulas de Reforço - Maria Simone</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('livro.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    header, section, footer {
+      padding: 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      margin: 10px auto;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 20px;
+    }
+
+    header {
+      background: #fce4ec;
+      color: #880e4f;
+    }
+
+    section#contato {
+      background: #e3f2fd;
+    }
+
+    section#sobre {
+      background: #fff3e0;
+    }
+
+    section#agenda {
+      background: #f1f8e9;
+    }
+
+    section#curriculo {
+      background: #ede7f6;
+    }
+
+    footer {
+      background: #ffe0b2;
+      color: #6d4c41;
+    }
+
+    input, textarea, button, a.botao {
+      width: 90%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    button, a.botao {
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    button:hover, a.botao:hover {
+      background-color: #388e3c;
+    }
+
+    #agenda-container {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .illustration {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      text-align: left;
+      max-width: 90%;
+      margin: 0 auto;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+    }
+
+    small {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    @media (max-width: 480px) {
+      header, section, footer {
+        padding: 15px;
+      }
+
+      input, textarea, button, a.botao {
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 1.6em;
+      }
+
+      h2 {
+        font-size: 1.2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="reforco.jpeg" alt="Ilustração escolar" class="illustration" />
+    <h1>Professora Maria Simone</h1>
+    <p>Formada em Letras/Português e Pedagogia</p>
+    <p>Mais de 15 anos de experiência na rede estadual do Tocantins e na rede municipal de Gurupi</p>
+  </header>
+
+  <section id="contato">
+    <h2>Entre em Contato</h2>
+    <p><small>A mensagem será enviada diretamente para o WhatsApp da professora.</small></p>
+    <form id="whatsappForm">
+      <input type="text" id="nome" placeholder="Seu nome" required />
+      <textarea id="mensagem" placeholder="Fale com a professora Maria Simone" required></textarea>
+      <button type="submit">Enviar via WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre as Aulas</h2>
+    <p>A Professora Maria Simone oferece aulas de reforço e acompanhamento escolar para os seguintes conteúdos:</p>
+    <ul>
+      <li><strong>Português</strong> e <strong>Literatura Brasileira</strong></li>
+      <li><strong>Inglês</strong> e <strong>Literatura Inglesa</strong></li>
+      <li>Atendimento pedagógico especializado para estudantes com dificuldades de aprendizagem</li>
+      <li>Suporte individualizado para <strong>alunos inclusos</strong> (NEE – Necessidades Educacionais Específicas)</li>
+    </ul>
+    <p>As aulas são personalizadas conforme o nível de ensino do aluno (Ensino Fundamental I e II), com horários flexíveis e direcionamento individual.</p>
+  </section>
+
+  <section id="curriculo">
+    <h2>Currículo Profª Maria Simone</h2>
+    <a href="Currículo Maria Simone.pdf" class="botao" target="_blank">Clique aqui para visualizar o currículo completo</a>
+  </section>
+
+  <section id="agenda">
+    <h2>Agenda da Maria Simone</h2>
+    <div id="agenda-container">
+      Carregando agenda...
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Maria Simone - Aulas de Reforço</p>
+  </footer>
+
+  <script>
+    // WhatsApp Form
+    document.getElementById("whatsappForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value;
+      const mensagem = document.getElementById("mensagem").value;
+      const texto = `Olá, meu nome é ${nome}. ${mensagem}`;
+      const url = `https://wa.me/5563984255080?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    });
+
+    // Agenda from Google Sheets
+    const SHEET_URL = 'https://opensheet.elk.sh/1m4OWP_tvYUOl1PnpCM5pOAyslFzCyFSUecvy9x90XPo/Agenda';
+
+    fetch(SHEET_URL)
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("agenda-container");
+        container.innerHTML = "";
+        data.forEach(entry => {
+          const item = document.createElement("p");
+          item.textContent = `${entry.DATA} - ${entry['HORARIO INICIO']} às ${entry['HORARIO TERMINO']}: ${entry.STATUS}`;
+          container.appendChild(item);
+        });
+      })
+      .catch(err => {
+        document.getElementById("agenda-container").innerText = "Não foi possível carregar a agenda.";
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
+
+
+
